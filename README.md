@@ -4,8 +4,3 @@
 ## Estructura
 
 - `apuntes/` → Apuntes de los conocimientos necesarios para la realización de las tareas.
-
-## Formato del diario
-- Aprendí: Aquí se anota todo lo aprendido de manera resumida.
-- No entendí: Aquí anoto las dudas y los errores para que sean corregidos.
-- Mañana: Aquí anoto las tareas que se deberán realizar en la siguiente sesión.
