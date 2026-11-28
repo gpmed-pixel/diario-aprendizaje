@@ -20,7 +20,7 @@
 - `git log --oneline` → Se usa para visualizar el historial de commit que han subido correctamente.
 
 ### Ejercicio 5: git log --oneline Deberías ver: dos líneas, cada una con un código y tu mensaje ¿qué es ese código?
-- Ese código es un id que define la versió subida con el commit.
+- Ese código es un id que define la versión subida con el commit.
 
 
 ### Ejercicio 6: Commit sin add
@@ -124,3 +124,28 @@ En el log debe aparecer arriba Delete apuntes/git.md y encima tus commits.
 - Regla: trabaja solo en local, al menos durante este road map. Cada cambio en la web crea un commit que tu Mac no tiene, y acabas en situaciones como esta.
 Si alguna vez editas en la web: haz git pull antes de tocar nada en local.
 Tu commit bad8865 se llama “Corrección de Branch”. ¿Qué corregiste? Si el mensaje no lo explica, dentro de un mes no lo sabrás. Un buen mensaje dice qué cambia: por ejemplo, “Corrijo explicación de ramas en git.md”.
+
+
+## Cómo sustituir el email privado de GitHub para realizar los commit?
+
+- Parte 1: Activar el email privado en GitHub. Desde la configuración -> emails -> "Keep my email addresses private" (formato NUMERO+username@users.noreplay.github.com). Se copia esa dirección no replay.
+- Parte 2: Se configura Git con esa dirección mediante `git config --global user.email "LA DIRECCIÓN NO REPLAY"`. Para comprobar se usa `git config --globar user.email`.
+- Parte 3: Para limpiar los commits ya publicados, primeramente nos situamos en la raíz del repositorio y vemos el estatus del árbol de trabajo, si está en rojo hacer primero `add` -> `commit`-> `push`. Luego miramos el email guardado en los commit `git log --format="%h %an <%ae>"`. Para reescribir los commits se hace mediante `git rebase -r --root --exec "git commit --amend --no-edit --reset-author"`:
+
+Qué hace cada parte:
+
+`rebase --root`: recorre todos los commits desde el primero.
+`--exec "…"`: en cada commit ejecuta la orden entre comillas.
+`commit --amend --reset-author`: rehace el commit con tu nombre y email actuales.
+`--no-edit`: conserva el mensaje y evita que se abra vim.
+
+- Parte 4: Se sube el forzando mediante `git push --force-with-lease`. Se usa `--force` para obligar a cambiar los commits.
+
+### ¿Por qué han cambiado los códigos de los commits en el paso 3?
+- Los códigos cambian pues los commits generan versiones nuevas pues se vuelve a realizar el `push`.
+
+### ¿Por qué un git push normal fallaría aquí?
+- Falla porque Git no puede decidir solo con que versión debe quedarse pues se han quedado des alineadas las versiones de los commits.
+
+### `--force sustituye` el historial de GitHub por el tuyo. ¿Por qué sería peligroso en un repositorio donde trabajan varias personas?
+- Porque sustituiría todas las versiones generadas por el equipo y cambiaría las fechas y los usuarios que generaron los commits.

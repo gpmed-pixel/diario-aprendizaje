@@ -33,7 +33,7 @@ No sabía la diferencia entre > y >> en los ficheros.
 
 ## Respuesta ejercicio 10
 - En BW una ruta absoluta se puede ver en el servidor de aplicaciones, donde tienes una carpeta principal y dentro de ella tienes subcarpetas donde puedes almacenar los ficheros de cargas, luego se extraen mediante un DTP usando la ruta donde se encuentra el fichero.
-- En la transacción AL11 . te devuelve a la ruta absoluta y .. te devuelve un nivel más de donde te encuentras.
+- En la transacción AL11 `.` te devuelve a la carpeta actual y `.. te devuelve un nivel más de donde te encuentras.
 
 ## ¿qué pasaría si usaras > en lugar de >> en echo 'eval "$(…brew shellenv zsh)"' >> /Users/guille/.zprofile
 - Se borraría todo el contenido de zprofile para añadir solamente 'eval "$(…brew shellenv zsh)"' perdiendo la información definitivamente.
