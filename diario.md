@@ -14,5 +14,10 @@
 
 ## 2026-11-21
 - Aprendí: Aprendí a conectarme a git mediante la terminal, como crear los directorios, como subir el fichero hasta el repositorio de git, como ocultar los ficheros para no subirlos al repositorio
-- No entendí: Algunas dudas al conectar con Git Hub
+- No entendí: Algunas dudas al conectar con Git Hub pues borré un fichero desde la web y me dio error al hacer push, la solución está en el git.md.
+- Mañana: Corregir los errores y continuar los siguientes pasos.
+
+## 2026-11-22
+- Aprendí: 
+- No entendí: 
 - Mañana: 
