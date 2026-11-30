@@ -1,0 +1,9 @@
+id_cliente,nombre,pais,ciudad,segmento
+C001,Construcciones Ebro,España,Zaragoza,Empresa
+C002,Talleres Miño,España,Ourense,Pyme
+C003,Lisboa Obras,Portugal,Lisboa,Empresa
+C004,Ferretería Nervión,España,Sevilla,Pyme
+C005,Bâtiment Garonne,Francia,Toulouse,Empresa
+C006,Reformas Turia,España,,Pyme
+C007,Porto Materiais,Portugal,Oporto,Pyme
+C008,Hormigones Duero,España,Valladolid,Empresa

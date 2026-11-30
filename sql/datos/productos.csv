@@ -1,0 +1,9 @@
+id_producto,descripcion,categoria,precio_unitario
+P01,Cemento 25 kg,Materiales,6.5
+P02,Arena lavada (saco),Materiales,3.2
+P03,Taladro percutor,Herramientas,89.0
+P04,Casco de seguridad,EPI,14.9
+P05,Guantes de trabajo,EPI,4.5
+P06,Hormigonera 160 L,Maquinaria,399.0
+P07,Nivel láser,Herramientas,145.0
+P08,Malla electrosoldada,Materiales,22.0
