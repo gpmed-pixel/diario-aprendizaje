@@ -1,152 +1,24 @@
---Ej. 1 Muestra todas las ventas:
-select * from 'sql/datos/ventas.csv';
-┌──────────┬────────────┬────────────┬─────────────┬──────────┬─────────┐
-│ id_venta │   fecha    │ id_cliente │ id_producto │ cantidad │ importe │
-│ varchar  │    date    │  varchar   │   varchar   │  int64   │ double  │
-├──────────┼────────────┼────────────┼─────────────┼──────────┼─────────┤
-│ V001     │ 2026-01-06 │ C004       │ P07         │        3 │   435.0 │
-│ V002     │ 2026-01-07 │ C007       │ P05         │       26 │   117.0 │
-│ V003     │ 2026-01-08 │ C001       │ P07         │        1 │   145.0 │
-│ V004     │ 2026-01-18 │ C006       │ P02         │       35 │   112.0 │
-│ V005     │ 2026-01-19 │ C005       │ P04         │       28 │   417.2 │
-│ V006     │ 2026-02-02 │ C001       │ P07         │        2 │   290.0 │
-│ V007     │ 2026-02-05 │ C001       │ P03         │        2 │   178.0 │
-│ V008     │ 2026-02-18 │ C001       │ P05         │       33 │   148.5 │
-│ V009     │ 2026-02-22 │ C002       │ P01         │      144 │   936.0 │
-│ V010     │ 2026-02-26 │ C002       │ P04         │       10 │   149.0 │
-│ V011     │ 2026-03-05 │ C004       │ P01         │       38 │   247.0 │
-│ V012     │ 2026-03-05 │ C007       │ P07         │        3 │   435.0 │
-│ V013     │ 2026-03-23 │ C003       │ P08         │       42 │   924.0 │
-│ V014     │ 2026-03-23 │ C004       │ P06         │        2 │   798.0 │
-│ V015     │ 2026-04-03 │ C007       │ P02         │       89 │   284.8 │
-│ V016     │ 2026-04-12 │ C002       │ P02         │      146 │   467.2 │
-│ V017     │ 2026-04-14 │ C001       │ P02         │      100 │   320.0 │
-│ V018     │ 2026-04-19 │ C004       │ P06         │        2 │   798.0 │
-│ V019     │ 2026-04-23 │ C006       │ P02         │       35 │   112.0 │
-│ V020     │ 2026-05-04 │ C002       │ P01         │      167 │  1085.5 │
-│ V021     │ 2026-05-04 │ C003       │ P01         │      149 │   968.5 │
-│ V022     │ 2026-05-07 │ C004       │ P07         │        2 │   290.0 │
-│ V023     │ 2026-05-10 │ C005       │ P08         │       26 │   572.0 │
-│ V024     │ 2026-05-13 │ C001       │ P04         │        7 │   104.3 │
-│ V025     │ 2026-05-14 │ C002       │ P06         │        1 │   399.0 │
-│ V026     │ 2026-05-28 │ C002       │ P05         │       63 │   283.5 │
-│ V027     │ 2026-06-08 │ C004       │ P07         │        2 │   290.0 │
-│ V028     │ 2026-06-13 │ C006       │ P06         │        1 │   399.0 │
-│ V029     │ 2026-06-15 │ C003       │ P02         │       50 │   160.0 │
-│ V030     │ 2026-06-23 │ C003       │ P08         │       23 │   506.0 │
-└──────────┴────────────┴────────────┴─────────────┴──────────┴─────────┘
+--Ej.1 Muestra todas las ventas:
+SELECT * FROM 'sql/datos/ventas.csv';
 
+--Ej.2 Muestra solo la fecha, el cliente y el importe de cada venta.:
+SELECT fecha, id_cliente, importe FROM 'sql/datos/ventas.csv';
 
-  --Ej. 2 Muestra solo la fecha, el cliente y el importe de cada venta.:
-  select fecha, id_cliente, importe from 'sql/datos/ventas.csv';
-┌────────────┬────────────┬─────────┐
-│   fecha    │ id_cliente │ importe │
-│    date    │  varchar   │ double  │
-├────────────┼────────────┼─────────┤
-│ 2026-01-06 │ C004       │   435.0 │
-│ 2026-01-07 │ C007       │   117.0 │
-│ 2026-01-08 │ C001       │   145.0 │
-│ 2026-01-18 │ C006       │   112.0 │
-│ 2026-01-19 │ C005       │   417.2 │
-│ 2026-02-02 │ C001       │   290.0 │
-│ 2026-02-05 │ C001       │   178.0 │
-│ 2026-02-18 │ C001       │   148.5 │
-│ 2026-02-22 │ C002       │   936.0 │
-│ 2026-02-26 │ C002       │   149.0 │
-│ 2026-03-05 │ C004       │   247.0 │
-│ 2026-03-05 │ C007       │   435.0 │
-│ 2026-03-23 │ C003       │   924.0 │
-│ 2026-03-23 │ C004       │   798.0 │
-│ 2026-04-03 │ C007       │   284.8 │
-│ 2026-04-12 │ C002       │   467.2 │
-│ 2026-04-14 │ C001       │   320.0 │
-│ 2026-04-19 │ C004       │   798.0 │
-│ 2026-04-23 │ C006       │   112.0 │
-│ 2026-05-04 │ C002       │  1085.5 │
-│ 2026-05-04 │ C003       │   968.5 │
-│ 2026-05-07 │ C004       │   290.0 │
-│ 2026-05-10 │ C005       │   572.0 │
-│ 2026-05-13 │ C001       │   104.3 │
-│ 2026-05-14 │ C002       │   399.0 │
-│ 2026-05-28 │ C002       │   283.5 │
-│ 2026-06-08 │ C004       │   290.0 │
-│ 2026-06-13 │ C006       │   399.0 │
-│ 2026-06-15 │ C003       │   160.0 │
-│ 2026-06-23 │ C003       │   506.0 │
-└────────────┴────────────┴─────────┘
+-- Ej.3 Muestra las ventas de más de 500 €.
+SELECT * FROM 'sql/datos/ventas.csv' WHERE importe > 500;
 
+--Ej.4 Muestra las ventas del cliente C003.:
+SELECT * FROM 'sql/datos/ventas.csv' WHERE id_cliente = 'C003';
 
--- Ej. N3 Muestra las ventas de más de 500 €.
-select * from 'sql/datos/ventas.csv' where importe > 500;
-┌──────────┬────────────┬────────────┬─────────────┬──────────┬─────────┐
-│ id_venta │   fecha    │ id_cliente │ id_producto │ cantidad │ importe │
-│ varchar  │    date    │  varchar   │   varchar   │  int64   │ double  │
-├──────────┼────────────┼────────────┼─────────────┼──────────┼─────────┤
-│ V009     │ 2026-02-22 │ C002       │ P01         │      144 │   936.0 │
-│ V013     │ 2026-03-23 │ C003       │ P08         │       42 │   924.0 │
-│ V014     │ 2026-03-23 │ C004       │ P06         │        2 │   798.0 │
-│ V018     │ 2026-04-19 │ C004       │ P06         │        2 │   798.0 │
-│ V020     │ 2026-05-04 │ C002       │ P01         │      167 │  1085.5 │
-│ V021     │ 2026-05-04 │ C003       │ P01         │      149 │   968.5 │
-│ V023     │ 2026-05-10 │ C005       │ P08         │       26 │   572.0 │
-│ V030     │ 2026-06-23 │ C003       │ P08         │       23 │   506.0 │
-└──────────┴────────────┴────────────┴─────────────┴──────────┴─────────┘
+--Ej.5 Muestra las ventas de marzo de 2026.
+SELECT * FROM 'sql/datos/ventas.csv' WHERE fecha >= '2026-03-01' AND fecha < '2026-04-01';
 
---Ej. N4 Muestra las ventas del cliente C003.:
-select * from 'sql/datos/ventas.csv' where id_cliente = 'C003';
-┌──────────┬────────────┬────────────┬─────────────┬──────────┬─────────┐
-│ id_venta │   fecha    │ id_cliente │ id_producto │ cantidad │ importe │
-│ varchar  │    date    │  varchar   │   varchar   │  int64   │ double  │
-├──────────┼────────────┼────────────┼─────────────┼──────────┼─────────┤
-│ V013     │ 2026-03-23 │ C003       │ P08         │       42 │   924.0 │
-│ V021     │ 2026-05-04 │ C003       │ P01         │      149 │   968.5 │
-│ V029     │ 2026-06-15 │ C003       │ P02         │       50 │   160.0 │
-│ V030     │ 2026-06-23 │ C003       │ P08         │       23 │   506.0 │
-└──────────┴────────────┴────────────┴─────────────┴──────────┴─────────┘
+--Ej.6 Muestra los clientes de España ordenados por nombre.
+SELECT * FROM 'sql/datos/clientes.csv' WHERE pais = 'España' ORDER BY nombre;
 
---Ej. N5 Muestra las ventas de marzo de 2026.
-select * from 'sql/datos/ventas.csv' where fecha >= ' 2026-03-01' and fecha < '2026-04-01';
-┌──────────┬────────────┬────────────┬─────────────┬──────────┬─────────┐
-│ id_venta │   fecha    │ id_cliente │ id_producto │ cantidad │ importe │
-│ varchar  │    date    │  varchar   │   varchar   │  int64   │ double  │
-├──────────┼────────────┼────────────┼─────────────┼──────────┼─────────┤
-│ V011     │ 2026-03-05 │ C004       │ P01         │       38 │   247.0 │
-│ V012     │ 2026-03-05 │ C007       │ P07         │        3 │   435.0 │
-│ V013     │ 2026-03-23 │ C003       │ P08         │       42 │   924.0 │
-│ V014     │ 2026-03-23 │ C004       │ P06         │        2 │   798.0 │
-└──────────┴────────────┴────────────┴─────────────┴──────────┴─────────┘
+--Ej.7 Muestra las 5 ventas con mayor importe. Tendrás que buscar una palabra clave que todavía no hemos visto.
+SELECT * FROM 'sql/datos/ventas.csv' ORDER BY importe DESC, id_venta ASC LIMIT 5;
 
---Ej. N6 Muestra los clientes de España ordenados por nombre.
-select * from 'sql/datos/clientes.csv' where pais = 'España' order by nombre;
-┌────────────┬─────────────────────┬─────────┬────────────┬──────────┐
-│ id_cliente │       nombre        │  pais   │   ciudad   │ segmento │
-│  varchar   │       varchar       │ varchar │  varchar   │ varchar  │
-├────────────┼─────────────────────┼─────────┼────────────┼──────────┤
-│ C001       │ Construcciones Ebro │ España  │ Zaragoza   │ Empresa  │
-│ C004       │ Ferretería Nervión  │ España  │ Sevilla    │ Pyme     │
-│ C008       │ Hormigones Duero    │ España  │ Valladolid │ Empresa  │
-│ C006       │ Reformas Turia      │ España  │ NULL       │ Pyme     │
-│ C002       │ Talleres Miño       │ España  │ Ourense    │ Pyme     │
-└────────────┴─────────────────────┴─────────┴────────────┴──────────┘
-
---Ej. N7 Muestra las 5 ventas con mayor importe. Tendrás que buscar una palabra clave que todavía no hemos visto.
- select * from 'sql/datos/ventas.csv' order by importe descending limit 5;
-┌──────────┬────────────┬────────────┬─────────────┬──────────┬─────────┐
-│ id_venta │   fecha    │ id_cliente │ id_producto │ cantidad │ importe │
-│ varchar  │    date    │  varchar   │   varchar   │  int64   │ double  │
-├──────────┼────────────┼────────────┼─────────────┼──────────┼─────────┤
-│ V020     │ 2026-05-04 │ C002       │ P01         │      167 │  1085.5 │
-│ V021     │ 2026-05-04 │ C003       │ P01         │      149 │   968.5 │
-│ V009     │ 2026-02-22 │ C002       │ P01         │      144 │   936.0 │
-│ V013     │ 2026-03-23 │ C003       │ P08         │       42 │   924.0 │
-│ V018     │ 2026-04-19 │ C004       │ P06         │        2 │   798.0 │
-└──────────┴────────────┴────────────┴─────────────┴──────────┴─────────┘
-
---Ej. N8 Muestra los clientes que no tienen ciudad. Ojo: lo más obvio no funciona. Averigua por qué antes de preguntarme.
-select * from 'sql/datos/clientes.csv' where ciudad is null;
-┌────────────┬────────────────┬─────────┬─────────┬──────────┐
-│ id_cliente │     nombre     │  pais   │ ciudad  │ segmento │
-│  varchar   │    varchar     │ varchar │ varchar │ varchar  │
-├────────────┼────────────────┼─────────┼─────────┼──────────┤
-│ C006       │ Reformas Turia │ España  │ NULL    │ Pyme     │
-└────────────┴────────────────┴─────────┴─────────┴──────────┘
+--Ej.8 Muestra los clientes que no tienen ciudad. Ojo: lo más obvio no funciona. Averigua por qué antes de preguntarme.
+-- Si se utiliza ciudad = NULL no arroja datos la tabla pues null no es un valor es una condición de ausencia de valor(El = se usa para comparar valores).
+SELECT * FROM 'sql/datos/clientes.csv' WHERE ciudad IS NULL;
