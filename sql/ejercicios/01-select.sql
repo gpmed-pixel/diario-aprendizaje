@@ -22,3 +22,4 @@ SELECT * FROM 'sql/datos/ventas.csv' ORDER BY importe DESC, id_venta ASC LIMIT 5
 --Ej.8 Muestra los clientes que no tienen ciudad. Ojo: lo más obvio no funciona. Averigua por qué antes de preguntarme.
 -- Si se utiliza ciudad = NULL no arroja datos la tabla pues null no es un valor es una condición de ausencia de valor(El = se usa para comparar valores).
 SELECT * FROM 'sql/datos/clientes.csv' WHERE ciudad IS NULL;
+
