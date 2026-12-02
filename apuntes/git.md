@@ -149,3 +149,19 @@ Qué hace cada parte:
 
 ### `--force sustituye` el historial de GitHub por el tuyo. ¿Por qué sería peligroso en un repositorio donde trabajan varias personas?
 - Porque sustituiría todas las versiones generadas por el equipo y cambiaría las fechas y los usuarios que generaron los commits.
+
+## Como recuperar una versión si se daña un fichero de git?
+
+- No hace falta ir a GitHub si se estropea un fichero y queremos volver a la última versión que se subió usamos:
+`git status`
+`git restore sql/ejercicios/02-agregaciones.sql'
+
+- Si se necesita una versión especifica: 
+-- Paso 1 se busca ese commit usando: 
+`git log --oneline -- sql/ejercicios/02-agregaciones.sql`
+-- Paso 2 si se quiere mirar la versión deseada se usa:
+`git show 0e1b6fa:sql/ejercicios/02-agregaciones.sql`
+--Paso 3 Se recupera finalmente con:
+`git restore --source=0e1b6fa sql/ejercicios/02-agregaciones.sql`
+Luego de recuperar la versión deseada se realizan los pasos normales de add, commit, push.
+

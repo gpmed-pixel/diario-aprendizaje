@@ -10,7 +10,7 @@
 - ORDER BY Ordena el listado.
 - Para comparar ( =,<,>,etc..) valores que no son numéricos se encierran en ''.
 - Se usa limit para limitar la cantidad de registros que se quiere mostrar.
-- Se puede usar en el GROUP BY las condiciones 'Desc' o 'Asc' separadas por ,. 
+- Se puede usar en el ORDER BY las condiciones 'Desc' o 'Asc' separadas por ,. 
 
 ### Errores cometidos.
 - No colocar '' para las fechas al hacer el WHERE.
@@ -31,5 +31,5 @@ SELECT * junto con una agregación por id_venta funciona en DuckDB, pero es una 
 - WHERE y HAVING filtran en momentos distintos:
     *WHERE  filtra las filas antes de agregar ejemplo para seleccionar un rango de fecha.
     *HAVING filtra grupos después de agregar ejemplo para filtrar importes superiores a..
-- El orden de las consultas es obligatorio:  SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT ...;
+- El orden de las cláusulas es obligatorio:  SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT ...;
 
