@@ -31,3 +31,18 @@
     *HAVING filtra grupos después de agregar ejemplo para filtrar importes superiores a..
 - El orden de las cláusulas es obligatorio:  SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT ...;
 
+## Joins
+
+- INNER JOIN devuelve solo las filas en que las claves coinciden entre dos tablas.
+- LEFT JOIN devuelve todos los registros de la primera tabla y los registros de la segunda donde coinciden la calve el resto le asigna NULL por defecto.
+
+### Estructura
+
+SELECT a.columna, b.columna
+FROM tabla_a AS a
+INNER JOIN tabla_b AS b
+  ON a.clave = b.clave;
+
+- Normas a seguir:
+  - Se pone siempre como alias letras como (v,c,p) y se escriben las columnas con el prefijo definido ejemplo c.ciudad. 
+  - Una buena práctica es apuntar en un comentario las líneas esperadas en un JOIN.
