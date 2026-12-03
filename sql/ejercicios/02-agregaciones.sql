@@ -18,7 +18,8 @@ SELECT date_part('month',fecha) AS mes , SUM(importe) AS imp_total FROM 'sql/dat
 
 --Ej.15 Sobre clientes.csv: número de clientes por país y, en la misma consulta, cuántos tienen la ciudad informada. Fíjate en España y explica en un comentario por qué salen números distintos.
 SELECT pais, COUNT(id_cliente) AS total_cliente, COUNT(ciudad) AS total_ciudad FROM 'sql/datos/clientes.csv' GROUP BY pais;
---España sale con una ciudad menos pues al tener un valor de ciudad null o vacío la función COUNT no cuenta ese registro pues solo cuenta valores verdaderos.
+--España sale con una ciudad menos pues al tener un valor de ciudad null o vacío la función COUNT no cuenta ese registro pues solo cuenta valores verdaderos. 
+--Si usamos la función COUNT(*) devuelve el valor de la columna anterior es decir "SELECT ciudad, count(*) as cant_ciudad" devuelve la cantidad de ciudades.
 
 --Ej.16 Solo para ventas de abril a junio: importe total por cliente, mostrando únicamente los clientes con más de 2 ventas en ese periodo.
 SELECT id_cliente, SUM(importe) AS imp_total, COUNT(id_venta) AS cant_venta FROM 'sql/datos/ventas.csv' WHERE fecha  >= '2026-04-01' AND fecha < '2026-07-01'  GROUP BY id_cliente HAVING COUNT(id_venta) > 2;
