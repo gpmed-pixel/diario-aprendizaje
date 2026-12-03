@@ -14,11 +14,11 @@ SELECT id_producto,COUNT(id_venta) AS cant_vent, SUM(cantidad) AS cantidad_produ
 SELECT id_cliente, SUM(importe) AS imp_total FROM 'sql/datos/ventas.csv' GROUP BY id_cliente HAVING SUM(importe) > 2000 ORDER BY id_cliente;
 
 --Ej.14 Importe total por mes. Necesitarás una función que saque el mes de una fecha: búscala en la documentación de DuckDB.
-SELECT date_part('month',fecha) AS mes , SUM(importe) AS imp_total FROM 'sql/datos/ventas.csv' WHERE fecha >= '2026-01-01' and fecha <= '2027-01-01'  GROUP BY mes order by mes asc;
+SELECT date_part('month',fecha) AS mes , SUM(importe) AS imp_total FROM 'sql/datos/ventas.csv' WHERE fecha >= '2026-01-01' and fecha < '2027-01-01'  GROUP BY mes order by mes asc;
 
 --Ej.15 Sobre clientes.csv: número de clientes por país y, en la misma consulta, cuántos tienen la ciudad informada. Fíjate en España y explica en un comentario por qué salen números distintos.
 SELECT pais, COUNT(id_cliente) AS total_cliente, COUNT(ciudad) AS total_ciudad FROM 'sql/datos/clientes.csv' GROUP BY pais;
---España sale con una ciudad menos pues al tener un valor de ciudad null o vacío el WHERE no cuenta ese registro.
+--España sale con una ciudad menos pues al tener un valor de ciudad null o vacío la función COUNT no cuenta ese registro pues solo cuenta valores verdaderos.
 
 --Ej.16 Solo para ventas de abril a junio: importe total por cliente, mostrando únicamente los clientes con más de 2 ventas en ese periodo.
-SELECT id_cliente, SUM(importe) AS imp_total, COUNT(id_venta) AS cant_venta FROM 'sql/datos/ventas.csv' WHERE fecha  >= '2026-04-01' AND fecha <= '2026-07-01'  GROUP BY id_cliente HAVING COUNT(id_venta) > 2;
+SELECT id_cliente, SUM(importe) AS imp_total, COUNT(id_venta) AS cant_venta FROM 'sql/datos/ventas.csv' WHERE fecha  >= '2026-04-01' AND fecha < '2026-07-01'  GROUP BY id_cliente HAVING COUNT(id_venta) > 2;

@@ -13,11 +13,9 @@
 - Se puede usar en el ORDER BY las condiciones 'Desc' o 'Asc' separadas por ,. 
 
 ### Errores cometidos.
-- No colocar '' para las fechas al hacer el WHERE.
-- sum(importe) está después del FROM. Las columnas y cálculos que quieres mostrar van entre SELECT y FROM. El orden de las cláusulas es obligatorio.
-as(imp) no lleva paréntesis. Un alias se escribe AS nombre.
-SELECT * junto con una agregación por id_venta funciona en DuckDB, pero es una mala costumbre. Lo veremos con GROUP BY.
-- Usar la condición = NULL no arroja datos pues no devuelve ni verdadero ni falso, da desconocido y el where solo deja pasar las filas que se cumple el verdadero.
+- Para comparar y filtrar valores de tipo no numéricos en las cláusulas, se debe usar 'Valor'.
+- Las columnas agregadas y cálculos que se quieren mostrar se deben declarar entre las cláusulas SELECT y FROM. Cuando se declara un alias no se usa mayusculas por ejemplo AS campo_agregado.
+- Cuando exista un valor desconocido o NULL, la cláusula WHERE no lo tendrá en cuenta pues WHERE devuelve solo valores verdaderos.
 
 ### Preguntas a realizar antes de escribir una consulta más compleja:
 - ¿cada fila de la tabla ya es lo que quiero ver, o tengo que juntar varias?
